@@ -1,0 +1,719 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display, and Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base resets and deep midnight gradient background */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(180deg, #050514 0%, #090b24 50%, #0f172a 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Full-screen canvas for stars, fireworks, and lanterns */
+        #skyCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: block;
+            cursor: crosshair;
+        }
+
+        /* Subtle vignette overlay for cinematic depth */
+        .vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 40%, rgba(3, 3, 12, 0.7) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Typography styles */
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Shimmering gold/champagne gradient for 2027 */
+        .gold-shimmer {
+            background: linear-gradient(
+                110deg,
+                #b8860b 0%,
+                #f9e29c 22%,
+                #d4af37 40%,
+                #fff8dc 50%,
+                #d4af37 60%,
+                #f9e29c 78%,
+                #b8860b 100%
+            );
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 5s linear infinite, floatYear 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(249, 226, 156, 0.45)) drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+        }
+
+        /* Glowing headline animation */
+        .headline-glow {
+            text-shadow:
+                0 0 12px rgba(255, 255, 255, 0.55),
+                0 0 28px rgba(249, 226, 156, 0.4),
+                0 0 50px rgba(212, 175, 55, 0.25);
+            animation: gentlePulse 4s ease-in-out infinite;
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-btn:hover {
+            background: rgba(249, 226, 156, 0.2);
+            border-color: rgba(249, 226, 156, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 226, 156, 0.25);
+        }
+
+        .glass-btn:active {
+            transform: translateY(0) scale(0.96);
+        }
+
+        /* Keyframes */
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 250% center; }
+        }
+
+        @keyframes floatYear {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 0.94; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.015); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen">
+
+    <!-- Full-screen Canvas for Stars, Fireworks & Wish Lanterns -->
+    <canvas id="skyCanvas"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Main Centerpiece Content (pointer-events-none lets clicks pass through to canvas) -->
+    <main class="relative z-10 flex flex-col items-center justify-center text-center px-6 pointer-events-none max-w-4xl mx-auto">
+        <!-- Decorative Top Line -->
+        <div class="flex items-center gap-3 mb-2 opacity-80 animate-fade-in-up" style="animation-delay: 0.1s;">
+            <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-amber-200/70"></span>
+            <span class="text-xs sm:text-sm uppercase tracking-[0.35em] text-amber-200/90 font-light">Cheers to a New Beginning</span>
+            <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-amber-200/70"></span>
+        </div>
+
+        <!-- Glowing Script Headline -->
+        <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-amber-50 headline-glow leading-tight animate-fade-in-up" style="animation-delay: 0.25s;">
+            Happy New Year
+        </h1>
+
+        <!-- Dazzling 2027 Centerpiece -->
+        <div class="relative my-1 sm:my-2 animate-fade-in-up" style="animation-delay: 0.45s;">
+            <h2 class="font-serif-display font-extrabold text-[5.5rem] sm:text-[8.5rem] md:text-[11rem] leading-none tracking-wider gold-shimmer px-4 py-1">
+                2027
+            </h2>
+        </div>
+
+        <!-- Warm Uplifting Subtitle -->
+        <p class="mt-2 sm:mt-4 text-sm sm:text-lg md:text-xl text-slate-200/90 font-light max-w-xl leading-relaxed drop-shadow-md animate-fade-in-up" style="animation-delay: 0.65s;">
+            Wishing you a year filled with joy, peace, success, and endless possibilities.
+        </p>
+
+        <!-- Subtle Tap Hint -->
+        <p class="mt-5 text-[11px] sm:text-xs uppercase tracking-[0.22em] text-amber-200/50 animate-fade-in-up" style="animation-delay: 0.9s;">
+            Click or tap anywhere in the sky for fireworks
+        </p>
+    </main>
+
+    <!-- Bottom Floating Glass Control Bar -->
+    <nav aria-label="Celebration Controls" class="fixed bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 sm:gap-3 px-3 py-2.5 sm:px-4 sm:py-3 rounded-full glass-panel max-w-[94vw]">
+        <!-- Grand Finale Salvo Button -->
+        <button id="launchBtn" class="glass-btn flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium text-amber-100 whitespace-nowrap cursor-pointer">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+            </svg>
+            <span>Launch Fireworks</span>
+        </button>
+
+        <!-- Pause / Play Toggle -->
+        <button id="toggleBtn" class="glass-btn flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-100 whitespace-nowrap cursor-pointer" title="Pause or Resume Fireworks">
+            <svg id="pauseIcon" class="w-4 h-4 text-slate-200" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+            </svg>
+            <svg id="playIcon" class="w-4 h-4 text-emerald-300 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span id="toggleText">Pause</span>
+        </button>
+
+        <!-- Make a Wish Button -->
+        <button id="wishModalBtn" class="glass-btn flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium text-amber-200 whitespace-nowrap cursor-pointer">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <span>Make a Wish</span>
+        </button>
+    </nav>
+
+    <!-- Make a Wish Glassmorphism Modal -->
+    <div id="wishModal" class="fixed inset-0 z-30 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 w-full max-w-md transform scale-95 transition-transform duration-300" id="wishModalCard">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif-display text-2xl text-amber-200 font-semibold">Make a Wish for 2027</h3>
+                <button id="closeModalBtn" class="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="text-sm text-slate-300 mb-5 leading-relaxed">
+                Write down your hope, dream, or intention for the new year and release it as a glowing lantern into the midnight sky.
+            </p>
+            <form id="wishForm" class="space-y-4">
+                <div>
+                    <input 
+                        type="text" 
+                        id="wishInput" 
+                        maxlength="60"
+                        placeholder="e.g., Health, adventure, and new memories..."
+                        class="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-amber-200/25 text-white placeholder-slate-400 focus:outline-none focus:border-amber-300/70 focus:ring-2 focus:ring-amber-300/20 transition-all text-sm sm:text-base"
+                        autocomplete="off"
+                    >
+                    <p id="wishError" class="text-xs text-rose-300 mt-1.5 hidden">Please type a wish before releasing it into the sky.</p>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="cancelWishBtn" class="px-4 py-2.5 rounded-xl text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-950 bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 hover:brightness-110 shadow-lg shadow-amber-500/25 transition-all cursor-pointer">
+                        Release Lantern ✨
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-40 px-5 py-2.5 rounded-full glass-panel text-xs sm:text-sm text-amber-100 pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+        Your wish lantern is rising into the 2027 sky ✨
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // --- Canvas Setup ---
+            const canvas = document.getElementById('skyCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                initStars();
+            }
+
+            // --- Color Palette for Fireworks ---
+            const PALETTES = [
+                ['#ffd700', '#fff3b0', '#ffb703'], // Classic Gold & Champagne
+                ['#ff4d6d', '#ff8fa3', '#fff0f3'], // Rose & Crimson
+                ['#38bdf8', '#7dd3fc', '#e0f2fe'], // Electric Sky Blue
+                ['#c084fc', '#e879f9', '#fae8ff'], // Royal Amethyst
+                ['#34d399', '#6ee7b7', '#fef08a'], // Emerald & Gold
+                ['#fb923c', '#fde047', '#ffffff']  // Amber Flare
+            ];
+
+            // --- State ---
+            let isPaused = false;
+            let stars = [];
+            let rockets = [];
+            let particles = [];
+            let lanterns = [];
+            let lastAutoLaunch = 0;
+
+            // --- Utility Functions ---
+            const rand = (min, max) => Math.random() * (max - min) + min;
+            const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+            // --- Twinkling Stars ---
+            function initStars() {
+                stars = [];
+                const count = Math.min(Math.floor((width * height) / 7500), 180);
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height * 0.85,
+                        r: rand(0.6, 2.0),
+                        alpha: rand(0.2, 0.9),
+                        speed: rand(0.008, 0.025),
+                        phase: rand(0, Math.PI * 2),
+                        tint: Math.random() > 0.75 ? '#fde68a' : '#e2e8f0'
+                    });
+                }
+            }
+
+            function drawStars(time) {
+                for (const s of stars) {
+                    const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(time * s.speed * 0.06 + s.phase));
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = s.tint;
+                    ctx.globalAlpha = s.alpha * twinkle;
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            // --- Firework Rocket Class ---
+            class Rocket {
+                constructor(targetX, targetY) {
+                    this.x = targetX !== undefined ? targetX : rand(width * 0.12, width * 0.88);
+                    this.y = height + 10;
+                    this.targetX = targetX !== undefined ? targetX : this.x + rand(-60, 60);
+                    this.targetY = targetY !== undefined ? targetY : rand(height * 0.14, height * 0.45);
+                    this.palette = pick(PALETTES);
+                    this.color = this.palette[0];
+                    
+                    const distY = this.y - this.targetY;
+                    const travelTime = rand(42, 60);
+                    this.vx = (this.targetX - this.x) / travelTime;
+                    this.vy = -(distY / travelTime + 0.5 * 0.04 * travelTime);
+                    this.gravity = 0.04;
+                    this.trail = [];
+                    this.exploded = false;
+                }
+
+                update() {
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 10) this.trail.shift();
+
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += this.gravity;
+
+                    // Explode near apex or target height
+                    if (this.vy >= -0.8 || this.y <= this.targetY) {
+                        this.explode();
+                        this.exploded = true;
+                    }
+                }
+
+                explode() {
+                    const count = Math.floor(rand(55, 90));
+                    const isRing = Math.random() < 0.22;
+
+                    for (let i = 0; i < count; i++) {
+                        let angle, speed;
+                        if (isRing) {
+                            angle = (Math.PI * 2 * i) / count;
+                            speed = rand(3.2, 4.0);
+                        } else {
+                            angle = Math.random() * Math.PI * 2;
+                            speed = Math.pow(Math.random(), 0.55) * rand(2.5, 6.2);
+                        }
+                        const color = pick(this.palette);
+                        particles.push(new Particle(this.x, this.y, angle, speed, color));
+                    }
+
+                    // Inner bright core flash
+                    for (let i = 0; i < 12; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = rand(0.4, 1.8);
+                        particles.push(new Particle(this.x, this.y, angle, speed, '#ffffff', 0.92, 0.025));
+                    }
+                }
+
+                draw() {
+                    // Glowing rocket trail
+                    if (this.trail.length > 1) {
+                        ctx.beginPath();
+                        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                        for (let i = 1; i < this.trail.length; i++) {
+                            ctx.lineTo(this.trail[i].x, this.trail[i].y);
+                        }
+                        ctx.strokeStyle = this.color;
+                        ctx.lineWidth = 2.2;
+                        ctx.globalAlpha = 0.65;
+                        ctx.stroke();
+                    }
+
+                    // Bright rocket head
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.globalAlpha = 1;
+                    ctx.fill();
+                }
+            }
+
+            // --- Spark Particle Class ---
+            class Particle {
+                constructor(x, y, angle, speed, color, friction = 0.96, decay = rand(0.011, 0.022)) {
+                    this.x = x;
+                    this.y = y;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.color = color;
+                    this.friction = friction;
+                    this.gravity = 0.065;
+                    this.alpha = 1;
+                    this.decay = decay;
+                    this.size = rand(1.4, 2.8);
+                    this.trail = [];
+                    this.sparkle = Math.random() > 0.5;
+                }
+
+                update() {
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 5) this.trail.shift();
+
+                    this.vx *= this.friction;
+                    this.vy *= this.friction;
+                    this.vy += this.gravity;
+
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.alpha -= this.decay;
+                }
+
+                draw() {
+                    if (this.alpha <= 0) return;
+
+                    // Soft trailing glow
+                    if (this.trail.length > 1) {
+                        ctx.beginPath();
+                        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                        for (let i = 1; i < this.trail.length; i++) {
+                            ctx.lineTo(this.trail[i].x, this.trail[i].y);
+                        }
+                        ctx.strokeStyle = this.color;
+                        ctx.lineWidth = this.size * 0.8;
+                        ctx.globalAlpha = this.alpha * 0.45;
+                        ctx.stroke();
+                    }
+
+                    // Spark point with optional twinkle
+                    const flicker = this.sparkle && Math.random() > 0.85 ? 0.3 : 1;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = Math.max(0, this.alpha * flicker);
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            // --- Floating Wish Lantern Class ---
+            class WishLantern {
+                constructor(text) {
+                    this.text = text;
+                    this.x = rand(width * 0.2, width * 0.8);
+                    this.y = height + 40;
+                    this.vy = rand(0.65, 1.15);
+                    this.swaySpeed = rand(0.012, 0.024);
+                    this.swayAmp = rand(18, 35);
+                    this.phase = rand(0, Math.PI * 2);
+                    this.age = 0;
+                    this.scale = rand(0.95, 1.15);
+                    this.sparkles = [];
+                }
+
+                update() {
+                    this.age++;
+                    this.y -= this.vy;
+                    this.currentX = this.x + Math.sin(this.age * this.swaySpeed + this.phase) * this.swayAmp;
+
+                    // Emit gentle golden dust below lantern
+                    if (Math.random() < 0.35) {
+                        this.sparkles.push({
+                            x: this.currentX + rand(-10, 10),
+                            y: this.y + 18,
+                            alpha: 0.9,
+                            r: rand(0.8, 2.0)
+                        });
+                    }
+
+                    for (let i = this.sparkles.length - 1; i >= 0; i--) {
+                        this.sparkles[i].y += 0.4;
+                        this.sparkles[i].alpha -= 0.02;
+                        if (this.sparkles[i].alpha <= 0) this.sparkles.splice(i, 1);
+                    }
+                }
+
+                draw() {
+                    // Draw trailing dust
+                    for (const sp of this.sparkles) {
+                        ctx.beginPath();
+                        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+                        ctx.fillStyle = '#fde68a';
+                        ctx.globalAlpha = sp.alpha;
+                        ctx.fill();
+                    }
+
+                    ctx.save();
+                    ctx.translate(this.currentX, this.y);
+                    ctx.scale(this.scale, this.scale);
+
+                    // Outer warm halo glow
+                    const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 52);
+                    glow.addColorStop(0, 'rgba(255, 214, 102, 0.55)');
+                    glow.addColorStop(0.5, 'rgba(251, 146, 60, 0.18)');
+                    glow.addColorStop(1, 'rgba(251, 146, 60, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 52, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Paper lantern body
+                    const bodyGrad = ctx.createLinearGradient(0, -20, 0, 18);
+                    bodyGrad.addColorStop(0, '#fb923c');
+                    bodyGrad.addColorStop(0.55, '#fde047');
+                    bodyGrad.addColorStop(1, '#fffbeb');
+                    ctx.fillStyle = bodyGrad;
+                    ctx.beginPath();
+                    ctx.roundRect(-14, -20, 28, 36, 9);
+                    ctx.fill();
+
+                    // Subtle wish label beneath lantern
+                    if (this.text) {
+                        ctx.font = '300 12px Poppins, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillStyle = 'rgba(254, 243, 199, 0.9)';
+                        ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+                        ctx.shadowBlur = 6;
+                        ctx.fillText(`"${this.text}"`, 0, 36);
+                    }
+
+                    ctx.restore();
+                    ctx.globalAlpha = 1;
+                }
+            }
+
+            // --- Launch Helpers ---
+            function launchSingle(x, y) {
+                rockets.push(new Rocket(x, y));
+            }
+
+            function launchFinaleSalvo() {
+                const count = 8;
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const x = rand(width * 0.1, width * 0.9);
+                        const y = rand(height * 0.12, height * 0.42);
+                        launchSingle(x, y);
+                    }, i * 190);
+                }
+            }
+
+            // --- Main Animation Loop ---
+            function animate(time) {
+                requestAnimationFrame(animate);
+
+                if (isPaused) return;
+
+                // Clear canvas with translucent trail fade for natural motion blur
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw twinkling stars
+                drawStars(time);
+
+                // Automatic ambient fireworks
+                if (time - lastAutoLaunch > rand(950, 1900)) {
+                    launchSingle();
+                    if (Math.random() < 0.3) {
+                        setTimeout(() => launchSingle(), 260);
+                    }
+                    lastAutoLaunch = time;
+                }
+
+                // Update & draw wish lanterns
+                for (let i = lanterns.length - 1; i >= 0; i--) {
+                    lanterns[i].update();
+                    lanterns[i].draw();
+                    if (lanterns[i].y < -120) lanterns.splice(i, 1);
+                }
+
+                // Additive blending for dazzling firework glows
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+
+                for (let i = rockets.length - 1; i >= 0; i--) {
+                    rockets[i].update();
+                    rockets[i].draw();
+                    if (rockets[i].exploded) rockets.splice(i, 1);
+                }
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update();
+                    particles[i].draw();
+                    if (particles[i].alpha <= 0) particles.splice(i, 1);
+                }
+
+                ctx.restore();
+            }
+
+            // --- Event Listeners ---
+            window.addEventListener('resize', resizeCanvas);
+
+            // Click or tap sky to launch firework directly to pointer position
+            canvas.addEventListener('pointerdown', (e) => {
+                if (isPaused) return;
+                launchSingle(e.clientX, e.clientY);
+            });
+
+            // Controls
+            const launchBtn = document.getElementById('launchBtn');
+            const toggleBtn = document.getElementById('toggleBtn');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const playIcon = document.getElementById('playIcon');
+            const toggleText = document.getElementById('toggleText');
+
+            launchBtn.addEventListener('click', () => {
+                if (isPaused) togglePlayPause();
+                launchFinaleSalvo();
+            });
+
+            function togglePlayPause() {
+                isPaused = !isPaused;
+                pauseIcon.classList.toggle('hidden', isPaused);
+                playIcon.classList.toggle('hidden', !isPaused);
+                toggleText.textContent = isPaused ? 'Play' : 'Pause';
+            }
+
+            toggleBtn.addEventListener('click', togglePlayPause);
+
+            // --- Wish Modal & Toast Logic ---
+            const wishModalBtn = document.getElementById('wishModalBtn');
+            const wishModal = document.getElementById('wishModal');
+            const wishModalCard = document.getElementById('wishModalCard');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const cancelWishBtn = document.getElementById('cancelWishBtn');
+            const wishForm = document.getElementById('wishForm');
+            const wishInput = document.getElementById('wishInput');
+            const wishError = document.getElementById('wishError');
+            const toast = document.getElementById('toast');
+
+            function openWishModal() {
+                wishError.classList.add('hidden');
+                wishModal.classList.remove('opacity-0', 'pointer-events-none');
+                wishModalCard.classList.remove('scale-95');
+                wishModalCard.classList.add('scale-100');
+                setTimeout(() => wishInput.focus(), 120);
+            }
+
+            function closeWishModal() {
+                wishModal.classList.add('opacity-0', 'pointer-events-none');
+                wishModalCard.classList.add('scale-95');
+                wishModalCard.classList.remove('scale-100');
+                wishInput.value = '';
+            }
+
+            let toastTimer;
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.classList.remove('opacity-0', '-translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0', '-translate-y-4');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 3200);
+            }
+
+            wishModalBtn.addEventListener('click', openWishModal);
+            closeModalBtn.addEventListener('click', closeWishModal);
+            cancelWishBtn.addEventListener('click', closeWishModal);
+            wishModal.addEventListener('click', (e) => {
+                if (e.target === wishModal) closeWishModal();
+            });
+
+            wishForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const text = wishInput.value.trim();
+                if (!text) {
+                    wishError.classList.remove('hidden');
+                    wishInput.focus();
+                    return;
+                }
+                if (isPaused) togglePlayPause();
+                lanterns.push(new WishLantern(text));
+                // Celebrate the wish with a golden firework
+                launchSingle(rand(width * 0.3, width * 0.7), rand(height * 0.2, height * 0.38));
+                closeWishModal();
+                showToast('Your wish lantern is rising into the 2027 sky ✨');
+            });
+
+            // --- Initialize & Start ---
+            window.addEventListener('load', () => {
+                resizeCanvas();
+                // Welcome salvo on load
+                launchSingle(width * 0.28, height * 0.28);
+                setTimeout(() => launchSingle(width * 0.72, height * 0.25), 350);
+                setTimeout(() => launchSingle(width * 0.5, height * 0.2), 700);
+                requestAnimationFrame(animate);
+            });
+        })();
+    </script>
+</body>
+</html>
